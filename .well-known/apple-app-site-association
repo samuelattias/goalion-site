@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ZH6S76M3R5.app.goalion.goalion"],
+        "components": [
+          { "/": "/p/*", "comment": "Lien perso de parrainage : /p/?c=CODE" }
+        ]
+      }
+    ]
+  }
+}
