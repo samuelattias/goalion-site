@@ -30,6 +30,7 @@ h1 span{color:var(--accent)}
 .btn{display:block;width:100%;padding:17px 20px;border-radius:999px;font:800 17px/1 "Hanken Grotesk",sans-serif;text-decoration:none;margin-bottom:12px}
 .open{background:var(--accent);color:var(--accentText);box-shadow:0 14px 34px -14px rgba(198,242,78,.7)}
 .dl{background:var(--surface);color:var(--text);border:1px solid rgba(255,255,255,.14)}
+.dl.off{color:var(--text2);opacity:.6;pointer-events:none;cursor:default}
 .code{margin-top:22px;color:var(--text2);font-size:14px}
 .code b{display:block;font:400 30px/1.2 "Anton",Impact,sans-serif;letter-spacing:.18em;color:var(--text);margin-top:4px}
 </style>
@@ -40,10 +41,23 @@ h1 span{color:var(--accent)}
   <h1><span id="who">Un ami</span> t'invite</h1>
   <div class="gift"><img src="../gem_golz.webp" alt="">250 gemmes offertes</div>
   <a class="btn open" id="open" href="goalion://">Ouvrir dans Goalion</a>
-  <a class="btn dl" href="https://testflight.apple.com/join/R4vCScw7">Télécharger Goalion</a>
+  <a class="btn dl off" id="dl" aria-disabled="true">S'active dès la sortie sur l'App Store</a>
   <p class="code">Pas encore l'app ? Télécharge-la, crée ton compte, puis rouvre ce lien.<b id="code"></b></p>
 </main>
 <script>
+// Bouton « Télécharger » : grisé tant que Goalion n'est pas sur l'App Store (même vérification que l'accueil).
+fetch('https://itunes.apple.com/lookup?id=6803873959&country=fr', { cache: 'no-store' })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    var ok = d && Array.isArray(d.results) && d.results.some(function (r) {
+      return r.trackId === 6803873959 && r.bundleId === 'app.goalion.goalion';
+    });
+    if (!ok) return;
+    var a = document.getElementById('dl');
+    a.classList.remove('off'); a.removeAttribute('aria-disabled');
+    a.href = 'https://apps.apple.com/fr/app/goalion/id6803873959';
+    a.textContent = 'Télécharger Goalion';
+  }).catch(function () {});
 (function () {
   var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   if (!c) return;

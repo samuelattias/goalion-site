@@ -232,15 +232,11 @@ body{margin:0;background:#0A0A0C}
 .gl footer a:hover{color:var(--text)}
 .gl footer nav{display:flex;flex-wrap:wrap;gap:20px}
 
-/* ---------- Places de la bêta (compteur partagé, cf. supabase/sql/08_beta_counter.sql) ---------- */
-.gl .seats{display:flex;align-items:center;gap:12px;margin-top:16px;font:700 13px/1.2 "Hanken Grotesk",sans-serif;color:var(--text2)}
-.gl .seats .bar{width:140px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-.gl .seats .bar i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.gl .seats b{color:var(--text);font-weight:800}
-.gl .seats.bump b{animation:gl-seat .6s cubic-bezier(.2,.9,.3,1.6)}
-@keyframes gl-seat{40%{color:var(--accent);transform:scale(1.4)}}
-.gl .seats b{display:inline-block}
-@media (max-width:900px){.gl .seats{justify-content:center}}
+/* ---------- Bouton App Store grisé tant que l'app n'est pas sortie (voir le script en bas) ---------- */
+.gl .store.off{background:rgba(255,255,255,.08);color:var(--text2);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;cursor:default;pointer-events:none}
+.gl .store.off .ic{background:rgba(255,255,255,.1);color:var(--text2)}
+.gl .store.off::after,.gl .store.off .arr{display:none}
+.gl .nav .links .pill.off{background:rgba(255,255,255,.1);color:var(--text2);cursor:default;pointer-events:none}
 
 /* Mouvement réduit : tout reste visible, sans animation */
 @media (prefers-reduced-motion:reduce){
@@ -264,7 +260,7 @@ body{margin:0;background:#0A0A0C}
       <a href="#pronos">Le jeu</a>
       <a href="#ligue">Ligue</a>
       <a href="#assistance">Assistance</a>
-      <a class="pill" href="https://testflight.apple.com/join/R4vCScw7">Télécharger la bêta</a>
+      <a class="pill off" data-store aria-disabled="true">Télécharger</a>
     </nav>
   </div>
 </header>
@@ -291,12 +287,11 @@ body{margin:0;background:#0A0A0C}
         </h1>
         <p class="lead">Les vrais matchs, tes cartes, ton onze. <strong>Jusqu'où iras-tu ?</strong></p>
         <div class="ctas">
-          <a class="store" href="https://testflight.apple.com/join/R4vCScw7">
+          <a class="store off" data-store aria-disabled="true">
             <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.71zM14.08 5.85c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.28z"/></svg></span>
-            <span>Télécharger la bêta<small>Gratuit sur TestFlight</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span>Télécharger<small data-store-sub>S'active dès la sortie sur l'App Store</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
-        <div class="seats" aria-live="polite"><div class="bar"><i style="width:2.7%"></i></div><span><b class="n">27</b> / 1 000 places dans la bêta</span></div>
       </div>
       <div class="stage" id="gl-stage">
         <div class="tilt" id="gl-tilt">
@@ -472,12 +467,11 @@ body{margin:0;background:#0A0A0C}
   <div class="wrap" data-reveal="zoom">
     <img class="mark" src="logo_mark.webp" alt="" loading="lazy">
     <h2 class="h2">À toi<br><span class="shimmer">de jouer</span></h2>
-    <p class="lead" style="margin:0 auto 30px">La bêta est ouverte. Rejoins-la sur iPhone.</p>
-    <a class="store" href="https://testflight.apple.com/join/R4vCScw7">
+    <p class="lead" style="margin:0 auto 30px" data-store-lead>Bientôt sur l'App Store.</p>
+    <a class="store off" data-store aria-disabled="true">
       <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.71zM14.08 5.85c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.28z"/></svg></span>
-      <span>Télécharger la bêta<small>Gratuit sur TestFlight</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span>Télécharger<small data-store-sub>S'active dès la sortie sur l'App Store</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <div class="seats" style="justify-content:center" aria-live="polite"><div class="bar"><i style="width:2.7%"></i></div><span><b class="n">27</b> / 1 000 places dans la bêta</span></div>
   </div>
 </section>
 
@@ -531,30 +525,28 @@ body{margin:0;background:#0A0A0C}
   }
   addEventListener('scroll', ladderProgress, { passive: true }); addEventListener('resize', ladderProgress); ladderProgress();
 
-  /* Places de la bêta : lu dans Supabase, +1 au premier clic de ce navigateur.
-     Ne bloque jamais le lien : si Supabase ne répond pas, on garde l'affichage. */
+  /* Bouton App Store : grisé tant que Goalion n'est pas en ligne, actif tout seul le jour de la sortie.
+     On demande à Apple (adresse publique, sans clé) si l'app 6803873959 existe, et on vérifie
+     aussi son identifiant de paquet. Le lien est écrit ici, jamais repris de la réponse.
+     En cas d'échec (pas de réseau, bloqueur), le bouton reste simplement grisé. */
   (() => {
-    const API = 'https://dryftpvctgnojdewnbna.supabase.co/rest/v1/rpc/';
-    const KEY = 'sb_publishable_W9dh3-go9cw1ZOIlxqH32A_BXE72Lju';
-    const MAX = 1000, FLAG = 'goalion.beta.joined';
-    const boxes = [...document.querySelectorAll('.gl .seats')];
-    const show = (n, bump) => boxes.forEach(b => {
-      b.querySelector('.n').textContent = n.toLocaleString('fr-FR');
-      b.querySelector('.bar i').style.width = Math.min(100, n / MAX * 100) + '%';
-      if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
-    });
-    const call = (fn, opts = {}) => fetch(API + fn, { method: 'POST', keepalive: true,
-      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}', ...opts })
-      .then(r => r.ok ? r.json() : null).catch(() => null);
-    let current = 27;
-    call('beta_count').then(n => { if (typeof n === 'number') { current = n; show(n); } });
-    document.querySelectorAll('.gl a[href*="testflight.apple.com"]').forEach(a => a.addEventListener('click', () => {
-      let joined = false;
-      try { joined = localStorage.getItem(FLAG) === '1'; localStorage.setItem(FLAG, '1'); } catch (e) {}
-      if (joined) return;
-      show(current = Math.min(MAX, current + 1), true);
-      call('beta_join').then(n => { if (typeof n === 'number') show(current = n); });
-    }));
+    const ID = 6803873959, BUNDLE = 'app.goalion.goalion';
+    const URL_STORE = 'https://apps.apple.com/fr/app/goalion/id6803873959';
+    const enable = () => {
+      document.querySelectorAll('.gl [data-store]').forEach(a => {
+        a.classList.remove('off'); a.removeAttribute('aria-disabled'); a.href = URL_STORE;
+      });
+      document.querySelectorAll('.gl [data-store-sub]').forEach(e => e.textContent = 'Gratuit sur l\'App Store');
+      document.querySelectorAll('.gl [data-store-lead]').forEach(e => e.textContent = 'Disponible sur iPhone.');
+    };
+    window.goalionStoreCheck = data => {
+      const ok = data && Array.isArray(data.results) &&
+        data.results.some(r => r.trackId === ID && r.bundleId === BUNDLE);
+      if (ok) enable();
+      return ok;
+    };
+    fetch('https://itunes.apple.com/lookup?id=' + ID + '&country=fr', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null).then(window.goalionStoreCheck).catch(() => {});
   })();
 })();
 </script>
