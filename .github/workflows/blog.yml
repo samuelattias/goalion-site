@@ -1,0 +1,37 @@
+# Chaque matin : met en ligne les articles dont la date est arrivée, puis prévient les moteurs
+# (IndexNow : Bing et ses partenaires). Google, lui, relit sitemap.xml.
+name: Articles
+on:
+  schedule: [{cron: "17 6 * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: articles
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/blog/build.py
+      - name: Publier s'il y a du nouveau
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add blog aide sitemap.xml
+          git diff --cached --quiet && { echo "Rien de nouveau"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Nouvel article"
+          git push
+          # Un envoi fait par le robot ne relance pas GitHub Pages tout seul : on le demande.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          sleep 120
+          python3 - <<'PY'
+          import json, re, urllib.request
+          urls = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read())
+          body = {"host": "goalion.fr", "key": "29409a6d14f3034f49d9f956e26f4a74", "urlList": urls}
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", json.dumps(body).encode(), {"Content-Type": "application/json"})
+          try: print("IndexNow", urllib.request.urlopen(req, timeout=30).status)
+          except Exception as err: print("IndexNow en échec (sans gravité) :", err)
+          PY
