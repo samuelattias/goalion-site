@@ -23,8 +23,10 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://goalion.fr/#site","url":"https://goalion.fr/","name":"GOALION","alternateName":["Goalion","goalion.fr"],"inLanguage":"fr","publisher":{"@id":"https://goalion.fr/#org"}},
- {"@type":"Organization","@id":"https://goalion.fr/#org","name":"GOALION","url":"https://goalion.fr/","logo":"https://goalion.fr/icon.png","sameAs":["https://www.youtube.com/@goalion_officiel"],"email":"contact@goalion.fr"},
- {"@type":["VideoGame","MobileApplication"],"@id":"https://goalion.fr/#jeu","name":"GOALION","url":"https://goalion.fr/","image":"https://goalion.fr/og.jpg","description":"GOALION est un jeu de foot gratuit sur iPhone : pronostique les vrais matchs, ouvre des packs de cartes, compose ton onze et grimpe la ligue jusqu'à Légende.","applicationCategory":"GameApplication","genre":["Football","Cartes à collectionner","Pronostics"],"gamePlatform":"iPhone","operatingSystem":"iOS","inLanguage":["fr","en"],"isAccessibleForFree":true,"publisher":{"@id":"https://goalion.fr/#org"}}
+ {"@type":"Organization","@id":"https://goalion.fr/#org","name":"GOALION","url":"https://goalion.fr/","logo":"https://goalion.fr/icon.png","sameAs":["https://www.youtube.com/@goalion_officiel"],"email":"contact@goalion.fr","founder":{"@id":"https://goalion.fr/#samuel"}},
+ {"@type":"Person","@id":"https://goalion.fr/#samuel","name":"Samuel Attias","jobTitle":"Développeur indépendant","url":"https://goalion.fr/#qui-suis-je"},
+ {"@type":"WebPage","@id":"https://goalion.fr/#page","url":"https://goalion.fr/","name":"GOALION — Le jeu de foot sur iPhone","inLanguage":"fr","isPartOf":{"@id":"https://goalion.fr/#site"},"about":{"@id":"https://goalion.fr/#jeu"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://goalion.fr/apercu.jpg","width":1200,"height":1200}},
+ {"@type":["VideoGame","MobileApplication"],"@id":"https://goalion.fr/#jeu","name":"GOALION","url":"https://goalion.fr/","image":["https://goalion.fr/apercu.jpg","https://goalion.fr/og.jpg"],"author":{"@id":"https://goalion.fr/#samuel"},"description":"GOALION est un jeu de foot gratuit sur iPhone : pronostique les vrais matchs, ouvre des packs de cartes, compose ton onze et grimpe la ligue jusqu'à Légende.","applicationCategory":"GameApplication","genre":["Football","Cartes à collectionner","Pronostics"],"gamePlatform":"iPhone","operatingSystem":"iOS","inLanguage":["fr","en"],"isAccessibleForFree":true,"publisher":{"@id":"https://goalion.fr/#org"}}
 ]}
 </script>
 <link rel="icon" href="icon.png">
@@ -226,11 +228,21 @@ body{margin:0;background:#0A0A0C}
 /* ---------- Vidéo ---------- */
 .gl .film{padding-bottom:0}
 .gl .film-a{display:block;position:relative;max-width:900px;margin:0 auto;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line2),0 40px 90px -40px rgba(198,242,78,.45)}
-.gl .film-a img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.gl .film-a:hover img{transform:scale(1.03)}
+.gl .film-a .img{display:block;aspect-ratio:16/9;background:url(video_presentation.jpg) center/cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gl .film-a:hover .img{transform:scale(1.03)}
 .gl .film-a .play{position:absolute;left:73.6%;top:50%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accentText);box-shadow:0 12px 40px rgba(0,0,0,.6);transition:transform .25s}
 .gl .film-a:hover .play{transform:scale(1.1)}
 @media (max-width:600px){.gl .film-a{border-radius:18px}.gl .film-a .play{width:62px;height:62px}}
+
+/* ---------- Articles + Qui suis-je ---------- */
+.gl .news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 26px}
+@media (max-width:900px){.gl .news{grid-template-columns:1fr}}
+.gl .news a{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.gl .news a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.gl .news b{font:800 20px/1.3 var(--body)}
+.gl .news span,.gl .all{color:var(--accent);font-weight:800;text-decoration:none}
+.gl .me{text-align:center}
+.gl .me .lead{margin:0 auto}
 
 /* ---------- Assistance ---------- */
 .gl .help{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:start}
@@ -289,7 +301,7 @@ body{margin:0;background:#0A0A0C}
     <nav class="links">
       <a href="#pronos">Le jeu</a>
       <a href="#ligue">Ligue</a>
-      <a href="blog/">Articles</a>
+      <a href="#articles">Articles</a>
       <a href="#assistance">Assistance</a>
       <a class="pill off" data-store aria-disabled="true">Télécharger</a>
     </nav>
@@ -347,16 +359,16 @@ body{margin:0;background:#0A0A0C}
   </div>
 </div>
 
-<!-- LA VIDÉO : image cliquable vers YouTube (rien de YouTube n'est chargé tant qu'on ne clique pas) -->
+<!-- LA VIDÉO : aperçu cliquable vers YouTube. L'image est un FOND exprès : en <img>, Google la prenait
+     comme vignette du site et la coupait en carré. La vignette voulue est apercu.jpg. -->
 <section class="block film" id="video">
   <div class="wrap" data-reveal="zoom">
     <a class="film-a" href="https://youtu.be/pkmM5za0ZHU" target="_blank" rel="noopener" aria-label="Voir la vidéo de présentation sur YouTube">
-      <img src="video_presentation.jpg" alt="GOALION expliqué en 30 secondes" loading="lazy" width="1280" height="720">
+      <span class="img" aria-hidden="true"></span>
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
     </a>
   </div>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "GOALION : le jeu de foot sur iPhone expliqué en 30 secondes", "description": "Pronostics, packs, équipe, matchs et ligue : tout GOALION en 30 secondes.", "uploadDate": "2026-12-17T18:45:00+01:00", "duration": "PT30S", "thumbnailUrl": ["https://goalion.fr/video_presentation.jpg"], "embedUrl": "https://www.youtube.com/embed/pkmM5za0ZHU"}</script>
 
 <!-- 01 PRONOS -->
 <section class="block" id="pronos">
@@ -487,6 +499,28 @@ body{margin:0;background:#0A0A0C}
   </div>
 </section>
 
+<!-- ARTICLES : les 3 derniers. Le script du bas les remplace par ceux de blog/feed.xml, que le robot tient à jour. -->
+<section class="block" id="articles">
+  <div class="wrap" data-reveal="up">
+    <h2 class="h2">Articles</h2>
+    <div class="news" id="gl-news">
+      <a href="blog/quelle-formation-choisir-433-442-352/"><b>4-3-3, 4-4-2 ou 3-5-2 : quelle formation choisir ?</b><span>Lire →</span></a>
+      <a href="blog/goalion-jeu-de-foot-iphone/"><b>GOALION, c&#x27;est quoi ? Le jeu de foot iPhone expliqué</b><span>Lire →</span></a>
+      <a href="blog/comprendre-les-cotes-foot-1n2/"><b>Cotes de foot 1N2 : comment les lire simplement</b><span>Lire →</span></a>
+    </div>
+    <a class="all" href="blog/">Tous les articles →</a>
+  </div>
+</section>
+
+<!-- QUI SUIS-JE -->
+<section class="block me" id="qui-suis-je">
+  <div class="wrap" data-reveal="up">
+    <span class="eyebrow">Qui suis-je&nbsp;?</span>
+    <h2 class="h2">Samuel Attias</h2>
+    <p class="lead">Développeur indépendant, créateur de <strong>GOALION</strong>.</p>
+  </div>
+</section>
+
 <!-- ASSISTANCE -->
 <section class="block" id="assistance">
   <div class="wrap help">
@@ -520,7 +554,7 @@ body{margin:0;background:#0A0A0C}
 <footer>
   <div class="wrap">
     <img src="logo_full.webp" alt="GOALION" loading="lazy">
-    <nav><a href="blog/">Articles</a><a href="aide/">Aide</a><a href="#assistance">Assistance</a><a href="cgu.html">Conditions</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@goalion.fr">contact@goalion.fr</a></nav>
+    <nav><a href="blog/">Articles</a><a href="#qui-suis-je">Qui suis-je&nbsp;?</a><a href="aide/">Aide</a><a href="#assistance">Assistance</a><a href="cgu.html">Conditions</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@goalion.fr">contact@goalion.fr</a></nav>
     <a class="yt" href="https://www.youtube.com/@goalion_officiel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1" y="4.500" width="22" height="15" rx="4.500" fill="#FF0033"/><path d="M10 8.700v6.600l5.700-3.300z" fill="#fff"/></svg>YouTube</a>
     <span>© 2026 Samuel Attias · GOALION · Published by <a href="https://pixelperfectwidgets.com" target="_blank" rel="noopener">PPW</a></span>
   </div>
@@ -534,6 +568,18 @@ body{margin:0;background:#0A0A0C}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => root.querySelector(s);
   const $$ = s => [...root.querySelectorAll(s)];
+
+  /* Les 3 derniers articles (en cas d'échec, ceux écrits dans la page restent) */
+  fetch('blog/feed.xml').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    const items = [...new DOMParser().parseFromString(t, 'text/xml').querySelectorAll('item')].slice(0, 3);
+    if (!items.length) return;
+    $('#gl-news').replaceChildren(...items.map(i => {
+      const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+      a.href = new URL(i.querySelector('link').textContent).pathname;
+      b.textContent = i.querySelector('title').textContent; s.textContent = 'Lire →';
+      a.append(b, s); return a;
+    }));
+  }).catch(() => {});
 
   /* Nav opaque au scroll */
   const nav = $('#gl-nav');
